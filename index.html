@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guia Digital de Autocuidados para Idosos — v1.11</title>
+<meta name="description" content="Orientações práticas de autocuidado para pessoas idosas, em linguagem simples. Especialização em Saúde Pública UEA/ESAP 2026.">
+<meta property="og:title" content="Guia Digital de Autocuidados para Idosos">
+<meta property="og:description" content="Orientações práticas de saúde para o dia a dia, em linguagem simples.">
+<meta property="og:image" content="https://guia-autocuidados-idosos.github.io/videos/eixo1.jpg">
+<meta property="og:url" content="https://guia-autocuidados-idosos.github.io/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+
+
+<style>
+/* ── TOKENS ───────────────────────────────────────────────── */
+:root {
+  --blue:          #0066cc;
+  --blue-dark:     #2997ff;
+  --ink:           #1d1d1f;
+  --ink-80:        #333333;
+  --ink-48:        #6e6e73;
+  --canvas:        #ffffff;
+  --parchment:     #f5f5f7;
+  --tile-1:        #272729;
+  --tile-2:        #2a2a2c;
+  --hairline:      #e0e0e0;
+  --divider:       #f0f0f0;
+  --muted-on-dark: #cccccc;
+  --font-scale:    1.18;
+
+  /* eixo accent */
+  --e1: #52B788;  --e1-bg: #D8F3DC;  --e1-text: #1B4332;
+  --e2: #E76F51;  --e2-bg: #FDE8DF;  --e2-text: #7C2D12;
+  --e3: #4895EF;  --e3-bg: #DBEAFE;  --e3-text: #1E3A5F;
+  --e4: #9B5DE5;  --e4-bg: #EDE9FE;  --e4-text: #3B0764;
+}
+
+/* ── HIGH CONTRAST MODE ───────────────────────────────────── */
+body.hc {
+  --ink:           #ffffff;
+  --ink-80:        #f0f0f0;
+  --ink-48:        #cccccc;
+  --canvas:        #000000;
+  --parchment:     #111111;
+  --tile-1:        #000000;
+  --tile-2:        #0a0a0a;
+  --hairline:      #444444;
+  --divider:       #333333;
+  --muted-on-dark: #eeeeee;
+  --e1-bg: #003312;  --e1-text: #7fffc4;
+  --e2-bg: #3d0c00;  --e2-text: #ffa07a;
+  --e3-bg: #001a3d;  --e3-text: #87ceeb;
+  --e4-bg: #1a0033;  --e4-text: #da9fff;
+}
+body.hc .topic-card { background: #111; border-color: #555; }
+body.hc .topic-card-dark { background: #000; border-color: #555; }
+body.hc .callout { filter: brightness(1.3); }
+body.hc .g-nav { background: #111; border-bottom: 1px solid #555; }
+body.hc .share-btn-email { border-color: #888; color: #fff; }
+body.hc .share-btn-sms { border-color: #888; color: #fff; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── GLOBAL NAV ───────────────────────────────────────────── */
+.g-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #000;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+@media(min-width:640px){
+  .g-nav { justify-content: center; }
+}
+.g-nav::-webkit-scrollbar { display: none; }
+.g-nav-btn {
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  color: rgba(255,255,255,.72);
+  background: transparent;
+  border: none;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+  min-height: 36px;
+}
+.g-nav-btn:hover   { color: #fff; background: rgba(255,255,255,.12); }
+.g-nav-btn.active  { color: #fff; background: var(--blue); }
+.g-nav-btn:active  { transform: scale(0.95); }
+
+/* ── ACCESSIBILITY TOOLBAR ────────────────────────────────── */
+.a11y-bar {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  right: max(12px, env(safe-area-inset-right, 12px));
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+@media(max-width:360px){
+  .a11y-bar { bottom: 12px; right: 8px; }
+  .a11y-btn { width: 44px; height: 44px; font-size: 15px; }
+}
+.a11y-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,.25);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.35);
+  transition: transform .15s, background .15s;
+  touch-action: manipulation;
+}
+.a11y-btn:hover  { background: #1a1a1a; }
+.a11y-btn:active { transform: scale(0.92); }
+.a11y-btn.hc-on  { background: #fff; color: #000; border-color: #000; }
+.a11y-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: rgba(255,255,255,.7);
+  background: rgba(0,0,0,.7);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: -4px;
+}
+
+/* ── BODY ─────────────────────────────────────────────────── */
+html { overflow-x: hidden; }
+body {
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+  margin: 0;
+  font-size: calc(17px * var(--font-scale));
+  overflow-x: clip; /* 'hidden' no body soltava a barra fixa do topo */
+  -webkit-text-size-adjust: 100%;
+}
+img, svg, video { max-width: 100%; height: auto; }
+
+/* ── TILES ────────────────────────────────────────────────── */
+.tile {
+  width: 100%;
+  padding: 80px clamp(16px, 5vw, 64px);
+  scroll-margin-top: 44px;
+  box-sizing: border-box;
+}
+@media(max-width:640px){ .tile { padding: 56px clamp(16px,4vw,24px); } }
+@media(max-width:419px){ .tile { padding: 44px 16px; } }
+.tile-light     { background: var(--canvas); }
+.tile-parchment { background: var(--parchment); }
+.tile-dark      { background: var(--tile-1); }
+.tile-dark-2    { background: var(--tile-2); }
+.tile-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── TYPOGRAPHY ───────────────────────────────────────────── */
+.t-hero {
+  font-size: clamp(34px,5.5vw,56px);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+}
+.t-display {
+  font-size: clamp(28px,4vw,40px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.t-display-md {
+  font-size: clamp(22px,3vw,34px);
+  font-weight: 600;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+.t-lead {
+  font-size: clamp(18px,2.5vw,28px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.196px;
+}
+.t-tagline {
+  font-size: calc(21px * var(--font-scale));
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+}
+.t-body-strong {
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+}
+.t-body {
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.374px;
+}
+.t-caption-strong { font-size: calc(14px * var(--font-scale)); font-weight: 600; line-height: 1.29; letter-spacing: -0.224px; }
+.t-caption        { font-size: calc(14px * var(--font-scale)); font-weight: 400; line-height: 1.5;  letter-spacing: -0.224px; }
+.t-fine           { font-size: calc(12px * var(--font-scale)); font-weight: 400; line-height: 1.0;  letter-spacing: -0.12px; }
+
+.on-dark       { color: #fff; }
+.on-dark-muted { color: var(--muted-on-dark); }
+.on-dark-48    { color: rgba(255,255,255,.55); }
+
+/* ── BUTTONS ──────────────────────────────────────────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue);
+  color: #fff;
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 400;
+  letter-spacing: -0.374px;
+  line-height: 1.47;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity .15s;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.btn-pill:hover  { opacity: .88; }
+.btn-pill:active { transform: scale(0.95); }
+
+.btn-ghost-pill {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--blue);
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 400;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--blue);
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.btn-ghost-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--blue-dark);
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 400;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--blue-dark);
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.btn-ghost-pill:active,
+.btn-ghost-pill-dark:active { transform: scale(0.95); }
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero-eyebrow { font-size: calc(17px * var(--font-scale)); font-weight: 600; color: var(--blue-dark); margin-bottom: 12px; }
+.hero-cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; align-items:center; width:100%; }
+.hero-subinfo {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 1px;
+  background: rgba(255,255,255,.1);
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media(max-width:560px){ .hero-subinfo { grid-template-columns: 1fr; } }
+.hero-subinfo-cell {
+  background: rgba(255,255,255,.06);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-subinfo-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hero-subinfo-label { font-size: calc(14px * var(--font-scale)); font-weight: 600; color: #fff; }
+.hero-subinfo-sub   { font-size: calc(12px * var(--font-scale)); color: var(--muted-on-dark); margin-top: 2px; }
+.hero-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ── SECTION HEADER ───────────────────────────────────────── */
+.section-label {
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-accent-bar { width:40px; height:4px; border-radius:9999px; margin-bottom:28px; }
+
+/* ── TOPIC CARDS ──────────────────────────────────────────── */
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: 36px;
+  max-width: 680px;
+}
+.topic-card {
+  background: var(--parchment);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topic-card-dark {
+  background: rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topic-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 26px;
+}
+.topic-title { font-size: calc(17px * var(--font-scale)); font-weight: 600; letter-spacing: -0.374px; line-height: 1.24; margin-bottom: 8px; }
+.topic-body  { font-size: calc(14px * var(--font-scale)); font-weight: 400; line-height: 1.6; color: var(--ink-80); }
+.topic-body-dark { font-size: calc(14px * var(--font-scale)); font-weight: 400; line-height: 1.6; color: var(--muted-on-dark); }
+
+/* ── MENSAGEM PRINCIPAL (literacia) ───────────────────────── */
+.msg-principal {
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+/* ── ITEM LIST ────────────────────────────────────────────── */
+.item-list { display:flex; flex-direction:column; gap:14px; margin-top:8px; }
+.item-row  { display:flex; gap:12px; align-items:flex-start; }
+.item-bullet { width:8px; height:8px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+.item-text { font-size: calc(15px * var(--font-scale)); line-height: 1.65; letter-spacing: -0.2px; flex: 1; min-width: 0; word-break: break-word; }
+.item-text strong { font-weight: 600; }
+
+/* ── CALLOUT ──────────────────────────────────────────────── */
+.callout {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ── TTS BUTTON ───────────────────────────────────────────── */
+.tts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--ink-48);
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  letter-spacing: -0.12px;
+}
+.tts-btn:hover { background: var(--divider); color: var(--ink); }
+.tts-btn.speaking { background: #0066cc; color: #fff; border-color: #0066cc; }
+.tts-btn-dark {
+  border-color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.55);
+}
+.tts-btn-dark:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+/* ── CARD FOOTER (share + tts) ────────────────────────────── */
+.card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.card-footer-dark {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s, transform .15s;
+  text-decoration: none;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  letter-spacing: -0.12px;
+}
+.share-btn:active { transform: scale(0.93); }
+.share-btn:hover  { opacity: .82; }
+.share-btn-wa    { background: #067A3B; color: #fff; }
+.share-btn-email { background: transparent; color: var(--ink-80); border: 1px solid var(--hairline); }
+.share-btn-sms   { background: transparent; color: var(--ink-80); border: 1px solid var(--hairline); }
+.share-btn-email-dark { background: transparent; color: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.2); }
+.share-btn-sms-dark   { background: transparent; color: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.2); }
+
+/* ── CHECKLIST ────────────────────────────────────────────── */
+.checklist { display:flex; flex-direction:column; gap:0; margin-top:28px; }
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.check-row:last-child { border-bottom: none; }
+.check-box {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  min-width: 28px;
+}
+.check-box.checked { color: #fff; }
+.check-label { font-size: calc(16px * var(--font-scale)); line-height: 1.5; flex: 1; min-width: 0; word-break: break-word; }
+.check-label.checked-label { text-decoration: line-through; color: var(--ink-48); }
+
+/* ── VIDEO PLACEHOLDER ────────────────────────────────────── */
+.vid-placeholder {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 48px;
+  border: 1.5px solid var(--hairline);
+  background: var(--parchment);
+}
+.vid-placeholder.dark-surface { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.05); }
+.vid-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #111;
+}
+.vid-thumb-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.vid-play-btn {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  min-width: 68px;
+}
+.vid-play-btn:hover  { background: rgba(255,255,255,.32); }
+.vid-play-btn:active { transform: scale(0.92); }
+.vid-play-icon { width:0; height:0; border-style:solid; border-width:12px 0 12px 22px; border-color:transparent transparent transparent #fff; margin-left:4px; }
+.vid-coming-soon { position:absolute; top:14px; right:14px; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); color:rgba(255,255,255,.8); font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:4px 10px; border-radius:9999px; }
+.vid-grid-lines { position:absolute; inset:0; opacity:.07; background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px); background-size:40px 40px; }
+/* legenda badge */
+.vid-caption-badge { position:absolute; top:14px; left:14px; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); color:#fff; font-size:11px; font-weight:700; letter-spacing:0.04em; padding:4px 10px; border-radius:9999px; display:flex; align-items:center; gap:5px; }
+.vid-info { padding:16px 20px 20px; display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.vid-info-left { flex:1; }
+.vid-tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px; border-radius:9999px; margin-bottom:8px; }
+.vid-title { font-size: calc(17px * var(--font-scale)); font-weight:600; line-height:1.24; letter-spacing:-0.374px; margin-bottom:6px; }
+.vid-desc  { font-size: calc(14px * var(--font-scale)); font-weight:400; line-height:1.5; letter-spacing:-0.224px; }
+.vid-meta  { display:flex; align-items:center; gap:16px; margin-top:12px; flex-wrap:wrap; }
+.vid-duration { display:flex; align-items:center; gap:5px; font-size: calc(12px * var(--font-scale)); font-weight:600; }
+.vid-dot-sep { width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.4; }
+
+/* ── REFS ─────────────────────────────────────────────────── */
+.refs-eyebrow { font-size: calc(14px * var(--font-scale)); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-dark); margin-bottom:8px; }
+.ref-item { padding:16px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size: calc(14px * var(--font-scale)); line-height:1.6; color:var(--muted-on-dark); word-break:break-word; overflow-wrap:break-word; }
+.ref-item:last-child { border-bottom:none; }
+.ref-item em { font-style:italic; color:rgba(255,255,255,.6); }
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.g-footer { background:var(--parchment); padding:40px clamp(16px,4vw,40px); border-top:1px solid var(--hairline); }
+.g-footer-inner { max-width:720px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.g-footer p { font-size: calc(12px * var(--font-scale)); color:var(--ink-48); line-height:1.4; }
+
+/* ── VERSION BADGE ────────────────────────────────────────── */
+.swipe-hint { display:none; margin-top:20px; max-width:420px; }
+@media (pointer:coarse){ .swipe-hint { display:block; } }
+.version-badge { display:inline-flex; align-items:center; background:rgba(255,255,255,.1); color:rgba(255,255,255,.7); font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px; border-radius:9999px; margin-bottom:20px; }
+
+/* ── PILLAR STRIP ─────────────────────────────────────────── */
+.pillar-strip { display:flex; gap:1px; background:rgba(255,255,255,.08); border-radius:14px; overflow:hidden; margin-top:48px; }
+.pillar-cell { flex:1; padding:18px 16px; background:rgba(255,255,255,.04); text-align:center; cursor:pointer; transition:background .15s; }
+.pillar-cell:hover { background:rgba(255,255,255,.1); }
+@media(max-width:480px){ .pillar-strip { flex-direction:column; } }
+.pillar-cell-icon  { font-size:24px; margin-bottom:6px; }
+.pillar-cell-label { font-size:11px; font-weight:600; letter-spacing:0.04em; color:rgba(255,255,255,.65); }
+
+
+/* ── ICON SVG helper ──────────────────────────────────────── */
+.ico { width:15px; height:15px; flex-shrink:0; }
+
+/* ── DESKTOP WIDE (>1024px) ───────────────────────────────── */
+@media(min-width:1024px){
+  .tile { padding: 100px clamp(24px,6vw,80px); }
+  .tile-inner { max-width: 860px; }
+  .topic-grid { gap: 20px; }
+  .t-hero { font-size: clamp(48px,4.5vw,64px); }
+  .hero-subinfo { grid-template-columns: repeat(2,1fr); }
+}
+
+/* ── ULTRAWIDE (>1440px) ──────────────────────────────────── */
+@media(min-width:1440px){
+  .tile-inner { max-width: 960px; }
+
+}
+
+/* ── SMALL PHONES (<360px) ───────────────────────────────── */
+@media(max-width:360px){
+  .t-hero { font-size: 28px; }
+  .t-display { font-size: 22px; }
+  .t-lead { font-size: 16px; }
+  .hero-subinfo { grid-template-columns: 1fr; }
+  .share-btn { padding: 8px 10px; font-size: 12px; }
+  .tts-btn { padding: 8px 12px; font-size: 12px; }
+  .topic-card, .topic-card-dark { padding: 16px; border-radius: 14px; }
+  .vid-info { padding: 14px 16px 18px; }
+}
+
+/* ── VID FOOTER (share dentro do placeholder) ────────────── */
+.vid-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  padding: 14px 20px 20px;
+  border-top: 1px solid var(--hairline);
+  margin-top: 4px;
+}
+.vid-placeholder.dark-surface .vid-footer {
+  border-top-color: rgba(255,255,255,.1);
+}
+
+/* ── v1.10: correções funcionais ──────────────────────────── */
+[hidden] { display: none !important; }
+/* área segura do aparelho (notch): a barra cobre o topo, o rodapé respeita a base */
+.g-nav { padding-top: env(safe-area-inset-top, 0px); min-height: calc(44px + env(safe-area-inset-top, 0px)); }
+.tile { scroll-margin-top: calc(44px + env(safe-area-inset-top, 0px)); }
+.g-footer { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
+.a11y-btn:disabled { opacity: .4; cursor: default; }
+.a11y-btn:disabled:active { transform: none; }
+
+.hero-subinfo-cell[data-nav] { cursor: pointer; transition: background .15s; }
+.hero-subinfo-cell[data-nav]:hover { background: rgba(255,255,255,.12); }
+
+.check-row { cursor: pointer; min-height: 52px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.check-box { cursor: inherit; }
+.check-status {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-top: 12px;
+  font-size: calc(14px * var(--font-scale)); font-weight: 600; color: var(--ink-48);
+}
+.check-clear {
+  background: transparent; color: var(--ink-80);
+  border: 1px solid var(--hairline); border-radius: 9999px;
+  padding: 8px 16px; min-height: 44px; cursor: pointer;
+  font: inherit; touch-action: manipulation;
+}
+.check-clear:hover { background: var(--divider); }
+
+.vid-play-btn { padding: 0; -webkit-appearance: none; appearance: none; font: inherit; color: inherit; }
+
+.share-btn-copy      { background: transparent; color: var(--ink-80); border: 1px solid var(--hairline); font-family: inherit; }
+.share-btn-copy-dark { background: transparent; color: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.2); font-family: inherit; }
+body.hc .share-btn-copy { border-color: #888; color: #fff; }
+
+.toast {
+  position: fixed; z-index: 400;
+  left: 16px; right: 80px;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  max-width: 440px;
+  background: #000; color: #fff;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 14px;
+  padding: 14px 18px;
+  font-size: calc(15px * var(--font-scale)); font-weight: 600; line-height: 1.35;
+  box-shadow: 0 6px 24px rgba(0,0,0,.4);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+.vid-thumb:has(.vid-player) { position: relative; aspect-ratio: 16 / 9; height: auto !important; min-height: 0 !important; overflow: hidden; }
+.vid-player { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; border: 0; display: block; }
+
+/* ── v1.11: revisão de design (Impeccable, Emil, Taste) ── */
+.g-nav { min-height: calc(56px + env(safe-area-inset-top, 0px)); }
+.g-nav-btn { font-size: 15px; min-height: 44px; padding: 8px 16px; }
+.tile { scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
+.aa-btn { position: sticky; right: 0; margin-left: auto; flex-shrink: 0; min-width: 48px; min-height: 44px;
+  padding: 0 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 9999px; background: #000; color: #fff;
+  font: 700 17px/1 system-ui, -apple-system, sans-serif; cursor: pointer; box-shadow: -12px 0 12px #000; touch-action: manipulation; }
+.aa-btn[aria-expanded="true"] { background: #fff; color: #000; }
+.a11y-bar { top: calc(64px + env(safe-area-inset-top, 0px)); bottom: auto; right: 12px; background: #000; padding: 10px;
+  border-radius: 16px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 8px 28px rgba(0,0,0,.35); align-items: stretch; }
+.a11y-bar .a11y-btn { width: auto; height: auto; min-height: 48px; border-radius: 12px; padding: 0 16px; gap: 10px; justify-content: flex-start; font-size: 17px !important; }
+.a11y-bar .a11y-btn span { font-size: 15px; font-weight: 600; }
+.share-more { display: contents; }
+.share-more[hidden] { display: none !important; }
+.share-toggle { background: transparent; color: var(--ink-80); border: 1px solid var(--hairline); font-family: inherit; }
+.share-toggle-dark { color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.25); }
+.share-toggle[aria-expanded="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+.g-nav-btn:active, .btn-pill:active, .btn-ghost-pill:active, .btn-ghost-pill-dark:active, .share-btn:active, .a11y-btn:active, .vid-play-btn:active, .aa-btn:active { transform: scale(0.97); }
+@media (hover: none) {
+  .g-nav-btn:hover { color: rgba(255,255,255,.72); background: transparent; }
+  .g-nav-btn.active:hover { color: #fff; background: var(--blue); }
+  .a11y-btn:hover { background: #000; }
+  .btn-pill:hover, .share-btn:hover { opacity: 1; }
+  .tts-btn:hover { background: transparent; color: var(--ink-48); }
+  .tts-btn-dark:hover { background: transparent; color: rgba(255,255,255,.55); }
+  .check-clear:hover { background: transparent; }
+  .hero-subinfo-cell[data-nav]:hover { background: rgba(255,255,255,.06); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ ACCESSIBILITY TOOLBAR ══════════ -->
+<div class="a11y-bar" id="a11y-panel" role="group" aria-label="Ajustes de leitura" hidden>
+  <button class="a11y-btn" id="btn-increase" onclick="changeFont(1)" aria-label="Aumentar tamanho da letra">A+ <span>Letra maior</span></button>
+  <button class="a11y-btn" id="btn-decrease" onclick="changeFont(-1)" aria-label="Diminuir tamanho da letra">A− <span>Letra menor</span></button>
+  <button class="a11y-btn" id="btn-hc" onclick="toggleHC()" aria-pressed="false" aria-label="Ativar alto contraste"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> <span>Alto contraste</span></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════ GLOBAL NAV ══════════ -->
+<nav class="g-nav" id="g-nav" aria-label="Seções do guia">
+  <button class="g-nav-btn active" aria-current="true" onclick="nav('capa')">Início</button>
+  <button class="g-nav-btn" onclick="nav('e1')">Corpo em Movimento</button>
+  <button class="g-nav-btn" onclick="nav('e2')">Segurança</button>
+  <button class="g-nav-btn" onclick="nav('e3')">Gestão da Saúde</button>
+  <button class="g-nav-btn" onclick="nav('e4')">Mente Ativa</button>
+  <button class="g-nav-btn" onclick="nav('refs')">Referências</button>
+  <button class="aa-btn" id="btn-aa" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Ajustes de leitura: tamanho da letra e contraste">Aa</button>
+</nav>
+
+<!-- ══════════ CAPA ══════════ -->
+<section class="tile tile-dark" id="capa">
+  <div class="tile-inner">
+    <h1 class="t-hero on-dark" style="max-width:620px;">Guia Digital de Autocuidados para Idosos</h1>
+    <p class="t-tagline" style="color:var(--blue-dark);margin-top:18px;">Cuide de si. Viva com autonomia.</p>
+    <p class="t-lead on-dark-muted" style="max-width:520px;margin-top:20px;">
+      Orientações práticas em saúde para o dia a dia — baseadas em evidências científicas e voltadas à Atenção Primária à Saúde e à Estratégia Saúde da Família de Manaus.
+    </p>
+    <div class="hero-cta-row">
+      <button class="btn-pill" onclick="nav('e1')">Começar agora</button>
+      <button class="btn-ghost-pill-dark" onclick="nav('refs')">Ver referências</button>
+    </div>
+    <p class="swipe-hint t-caption on-dark-muted">Dica: deslize o dedo para a esquerda ou para a direita para mudar de seção.</p>
+    <div class="hero-subinfo">
+      <div class="hero-subinfo-cell" role="button" tabindex="0" data-nav="e1"><div class="hero-subinfo-num">1</div><div><div class="hero-subinfo-label">Corpo em Movimento</div><div class="hero-subinfo-sub">Alimentação · Atividade · Bucal</div></div></div>
+      <div class="hero-subinfo-cell" role="button" tabindex="0" data-nav="e2"><div class="hero-subinfo-num">2</div><div><div class="hero-subinfo-label">Segurança e Prevenção</div><div class="hero-subinfo-sub">Casa segura · Quedas · Higiene</div></div></div>
+      <div class="hero-subinfo-cell" role="button" tabindex="0" data-nav="e3"><div class="hero-subinfo-num">3</div><div><div class="hero-subinfo-label">Gestão da Saúde</div><div class="hero-subinfo-sub">Remédios · Consultas · Vacinas</div></div></div>
+      <div class="hero-subinfo-cell" role="button" tabindex="0" data-nav="e4"><div class="hero-subinfo-num">4</div><div><div class="hero-subinfo-label">Mente Ativa</div><div class="hero-subinfo-sub">Saúde mental e sexual · Consulta</div></div></div>
+    </div>
+    <div class="hero-footer">
+      <p class="t-fine on-dark-48">Versão 1.11 · ESF Manaus · Orientador: Darlisom Sousa Ferreira · UEA 2026</p>
+      <p class="t-fine on-dark-48">André Magalhães · Esmênia Silva · Jeniffer Salles · Tarcivan Tavares</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EIXO 1 — light ══════════ -->
+<section class="tile tile-light" id="e1">
+  <div class="tile-inner">
+    <div class="section-accent-bar" style="background:var(--e1)"></div>
+    <h2 class="t-display">Corpo em Movimento e Estilo de Vida</h2>
+    <p class="t-body" style="color:var(--ink-80);margin-top:16px;max-width:540px;">
+      Manter o corpo ativo, bem alimentado e com boa saúde bucal é a base da independência no envelhecimento. Pequenas mudanças diárias produzem grandes resultados.
+    </p>
+
+    <div class="topic-grid">
+
+      <!-- 1.1 Alimentação -->
+      <div class="topic-card" id="c-e1-1">
+        <div class="topic-icon-wrap" style="background:var(--e1-bg);;color:var(--e1-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.53c-1.1-.84-2.4-1.03-3.5-1.03C5.5 5.5 3 8 3 12c0 5 3.5 10 6 10 1.2 0 2-.6 3-.6s1.8.6 3 .6c2.5 0 6-5 6-10 0-4-2.5-6.5-5.5-6.5-1.1 0-2.4.19-3.5 1.03z"/><path d="M12 6.5C12 4 13.5 2 16 2"/></svg></div>
+        <div class="msg-principal" style="background:var(--e1-bg);color:var(--e1-text);">Coma bem, beba água. Isso protege sua saúde todo dia.</div>
+        <div class="topic-title">Alimentação saudável e hidratação</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Prefira alimentos naturais:</strong> frutas, verduras, feijão e arroz. Reduza biscoitos recheados, salgadinhos e embutidos.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Beba água ao longo do dia</strong>, mesmo sem sentir sede. Com a idade, a sensação de sede diminui.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Use temperos naturais</strong> (alho, cebola, ervas) para reduzir o sal. Evite refrigerantes e sucos de caixinha.</div></div>
+        </div>
+        <div class="callout" style="background:var(--e1-bg);border-color:var(--e1);color:var(--e1-text);">
+          <strong>Referência:</strong> Guia Alimentar para a População Brasileira (Brasil, 2021a; Jesus et al., 2021).
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e1-1',this)" aria-label="Ouvir este bloco em voz alta">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            Ouvir
+          </button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Alimentação saudável e hidratação"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Alimentação saudável e hidratação" aria-label="Compartilhar no WhatsApp">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            WhatsApp
+          </a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Alimentação saudável e hidratação" aria-label="Compartilhar por SMS">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            SMS
+          </a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Alimentação saudável e hidratação" aria-label="Compartilhar por e-mail">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            E-mail
+          </a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Alimentação saudável e hidratação"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <!-- 1.2 Atividade Física -->
+      <div class="topic-card" id="c-e1-2">
+        <div class="topic-icon-wrap" style="background:var(--e1-bg);;color:var(--e1-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="msg-principal" style="background:var(--e1-bg);color:var(--e1-text);">Se mover todo dia afasta quedas e melhora o humor.</div>
+        <div class="topic-title">Atividade física</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Faça pelo menos 150 minutos de atividade física por semana</strong>, por exemplo 30 minutos em 5 dias. Qualquer movimento já ajuda.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Exercícios de equilíbrio e força muscular</strong> previnem quedas, melhoram o humor e protegem a memória.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Pergunte na UBS</strong> se existe grupo de atividade física perto da sua casa.</div></div>
+        </div>
+        <div class="callout" style="background:var(--e1-bg);border-color:var(--e1);color:var(--e1-text);">
+          <strong>Referência:</strong> Diretrizes da OMS para Atividade Física (OMS, 2021).
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e1-2',this)" aria-label="Ouvir este bloco em voz alta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Atividade física"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Atividade física"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Atividade física"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Atividade física"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Atividade física"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <!-- 1.3 Saúde Bucal -->
+      <div class="topic-card" id="c-e1-3">
+        <div class="topic-icon-wrap" style="background:var(--e1-bg);;color:var(--e1-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3C4.5 3 3 5 3 7.5c0 2 .8 3.4 1.5 5 .7 1.7.9 4 1.5 6.5.4 1.6 1 2 1.7 2 1.5 0 1.3-3.5 2.3-5.5.4-.8 1.6-.8 2 0 1 2 .8 5.5 2.3 5.5.7 0 1.3-.4 1.7-2 .6-2.5.8-4.8 1.5-6.5.7-1.6 1.5-3 1.5-5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg></div>
+        <div class="msg-principal" style="background:var(--e1-bg);color:var(--e1-text);">Limpe a boca depois de cada refeição. Isso ajuda você a comer bem.</div>
+        <div class="topic-title">Saúde bucal</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Escove os dentes ou higienize a dentadura</strong> após cada refeição. Boca limpa ajuda a evitar cáries, feridas e mau hálito.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>Ferida na boca ou dentadura solta</strong> dificulta a alimentação e pode ser sinal de algo sério. Procure a UBS.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e1)"></div><div class="item-text topic-body"><strong>A saúde da boca</strong> afeta a mastigação, a nutrição e a qualidade de vida.</div></div>
+        </div>
+        <div class="callout" style="background:var(--e1-bg);border-color:var(--e1);color:var(--e1-text);">
+          <strong>Referência:</strong> Brasil, 2018.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e1-3',this)" aria-label="Ouvir este bloco em voz alta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Saúde bucal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Saúde bucal"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Saúde bucal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Saúde bucal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Saúde bucal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--hairline);">
+      <p class="t-caption-strong" style="color:var(--ink-48);margin-bottom:8px;">Conceito-chave</p>
+      <p class="t-body" style="max-width:560px;">
+        A <strong>capacidade de fazer as coisas do dia a dia</strong> é o principal indicador de saúde na velhice — e preservá-la começa com o que você come, como você se move e como cuida da sua boca.
+        <span style="color:var(--ink-48)">(Brasil, 2006)</span>
+      </p>
+    </div>
+
+    <div class="vid-placeholder" style="border-color:rgba(82,183,136,.25);">
+      <div class="vid-thumb" style="background:linear-gradient(135deg,#1B4332 0%,#2D6A4F 100%);">
+        <video class="vid-player" src="videos/eixo1.mp4" poster="videos/eixo1.jpg" controls preload="none" playsinline aria-label="Vídeo: Como comer bem e se manter ativo todos os dias. Sem som, com o texto na tela."></video>
+      </div>
+      <div class="vid-info">
+        <div class="vid-info-left">
+          <span class="vid-tag" style="background:var(--e1-bg);color:var(--e1-text);">Eixo 1 · Vídeo</span>
+          <div class="vid-title">Como comer bem e se manter ativo todos os dias</div>
+          <div class="vid-desc" style="color:var(--ink-80);">Orientações práticas sobre alimentação saudável, hidratação e atividade física para o dia a dia do idoso — sem som, com todo o texto na tela, em linguagem simples. (Brasil, 2021a; OMS, 2021; Jesus et al., 2021)</div>
+          <div class="vid-meta" style="color:var(--ink-48);">
+            <div class="vid-duration"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 min</div>
+            <div class="vid-dot-sep"></div>
+            <span style="font-size:12px;">Brasil, 2021a · OMS, 2021</span>
+          </div>
+          <div class="vid-footer">
+            <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Vídeo — Como comer bem e se manter ativo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Vídeo — Como comer bem e se manter ativo" aria-label="Compartilhar no WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+            <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Vídeo — Como comer bem e se manter ativo" aria-label="Compartilhar por SMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+            <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Vídeo — Como comer bem e se manter ativo" aria-label="Compartilhar por e-mail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Vídeo — Como comer bem e se manter ativo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EIXO 2 — parchment ══════════ -->
+<section class="tile tile-parchment" id="e2">
+  <div class="tile-inner">
+    <div class="section-accent-bar" style="background:var(--e2)"></div>
+    <h2 class="t-display">Segurança e Prevenção</h2>
+    <p class="t-body" style="color:var(--ink-80);margin-top:16px;max-width:540px;">
+      Muitas quedas acontecem em casa e podem ser evitadas. Um ambiente seguro e hábitos de higiene adequados protegem a independência da pessoa idosa.
+    </p>
+
+    <h3 class="t-tagline" style="margin-top:48px;">Checklist da Casa Segura</h3>
+    <p class="t-caption" style="color:var(--ink-48);margin-top:4px;">Toque para marcar cada item verificado. Itens baseados na Caderneta de Saúde da Pessoa Idosa (Brasil, 2018).</p>
+    <div class="checklist" id="checklist" role="group" aria-label="Checklist da Casa Segura">
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Tapetes soltos retirados ou fixados no chão</span></div>
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Barras de apoio instaladas no banheiro</span></div>
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Tapete antiderrapante dentro do box</span></div>
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Corredor entre quarto e banheiro iluminado à noite</span></div>
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Piso limpo e sem enceramentos recentes</span></div>
+      <div class="check-row" role="checkbox" aria-checked="false" tabindex="0"><div class="check-box" style="border-color:var(--e2);" aria-hidden="true"><svg width="13" height="10" viewBox="0 0 12 9" fill="none" style="display:none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="check-label">Móveis organizados sem obstruir a passagem</span></div>
+    </div>
+
+    <div class="check-status"><span id="check-count" role="status" aria-live="polite">0 de 6 itens verificados</span><button type="button" class="check-clear" id="check-clear" hidden>Limpar marcações</button></div>
+
+    <div class="topic-grid" style="margin-top:40px;">
+
+      <div class="topic-card" id="c-e2-1">
+        <div class="topic-icon-wrap" style="background:var(--e2-bg);;color:var(--e2-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+        <div class="msg-principal" style="background:var(--e2-bg);color:var(--e2-text);">Hidrate a pele todo dia e tome banho sentado se sentir tontura.</div>
+        <div class="topic-title">Higiene pessoal</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e2)"></div><div class="item-text topic-body"><strong>Hidrate a pele diariamente</strong> — a pele do idoso é mais fina e vulnerável a feridas e rachaduras.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e2)"></div><div class="item-text topic-body"><strong>Se sentir tontura no banho,</strong> sente-se em uma cadeira firme dentro do box para se lavar com segurança.</div></div>
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e2-1',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Higiene pessoal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Higiene pessoal"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Higiene pessoal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Higiene pessoal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Higiene pessoal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e2-2">
+        <div class="topic-icon-wrap" style="background:var(--e2-bg);;color:var(--e2-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+        <div class="msg-principal" style="background:var(--e2-bg);color:var(--e2-text);">Queda em idoso é grave. Muitas acontecem em casa e podem ser evitadas.</div>
+        <div class="topic-title">Por que quedas são tão perigosas?</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e2)"></div><div class="item-text topic-body">Quedas estão entre as <strong>principais causas de internação e perda de independência</strong> entre idosos no Brasil.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e2)"></div><div class="item-text topic-body">Um estudo na atenção primária juntou revisão dos remédios, exercícios e avaliação da casa. O número de quedas em casa caiu cerca de 30%.</div></div>
+        </div>
+        <div class="callout" style="background:var(--e2-bg);border-color:var(--e2);color:var(--e2-text);">
+          <strong>Referência:</strong> Brasil, 2023b; Marrocco et al., 2023.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e2-2',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Prevenção de quedas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Prevenção de quedas"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Prevenção de quedas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Prevenção de quedas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Prevenção de quedas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="vid-placeholder" style="border-color:rgba(231,111,81,.25);">
+      <div class="vid-thumb" style="background:linear-gradient(135deg,#7C2D12 0%,#C4532A 100%);">
+        <video class="vid-player" src="videos/eixo2.mp4" poster="videos/eixo2.jpg" controls preload="none" playsinline aria-label="Vídeo: Como prevenir quedas em casa. Sem som, com o texto na tela."></video>
+      </div>
+      <div class="vid-info">
+        <div class="vid-info-left">
+          <span class="vid-tag" style="background:var(--e2-bg);color:var(--e2-text);">Eixo 2 · Vídeo</span>
+          <div class="vid-title">Como prevenir quedas em casa: guia passo a passo</div>
+          <div class="vid-desc" style="color:var(--ink-80);">Adaptações simples no ambiente doméstico que reduzem o risco de quedas — sem som, com todo o texto na tela. (Marrocco et al., 2023)</div>
+          <div class="vid-meta" style="color:var(--ink-48);">
+            <div class="vid-duration"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 min</div>
+            <div class="vid-dot-sep"></div><span style="font-size:12px;">Brasil, 2018 · Marrocco et al., 2023</span>
+          </div>
+          <div class="vid-footer">
+            <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Vídeo — Como prevenir quedas em casa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Vídeo — Como prevenir quedas em casa" aria-label="Compartilhar no WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+            <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Vídeo — Como prevenir quedas em casa" aria-label="Compartilhar por SMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+            <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Vídeo — Como prevenir quedas em casa" aria-label="Compartilhar por e-mail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Vídeo — Como prevenir quedas em casa"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EIXO 3 — dark 2 ══════════ -->
+<section class="tile tile-dark-2" id="e3">
+  <div class="tile-inner">
+    <div class="section-accent-bar" style="background:var(--e3)"></div>
+    <h2 class="t-display on-dark">Gestão da Saúde e Medicamentos</h2>
+    <p class="t-body on-dark-muted" style="margin-top:16px;max-width:540px;">
+      Usar os remédios certos, no horário certo, e manter acompanhamento regular na unidade de saúde são os pilares do controle das doenças crônicas.
+    </p>
+
+    <div class="topic-grid" style="margin-top:48px;">
+
+      <div class="topic-card-dark" id="c-e3-1">
+        <div class="topic-icon-wrap" style="background:rgba(72,149,239,.2);;color:var(--e3);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div>
+        <div class="msg-principal" style="background:rgba(72,149,239,.15);color:var(--e3);border-radius:10px;">Nunca pare ou mude o remédio sem falar com o médico.</div>
+        <div class="topic-title on-dark">Uso correto dos medicamentos</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">Use uma caixinha organizadora</strong> com compartimentos por horário para não esquecer nenhuma dose.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">Nunca mude a dose nem pare o remédio</strong> sem falar com o médico — mesmo que esteja se sentindo bem. <span style="color:rgba(255,255,255,.45)">(Brasil, 2018)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">Usar muitos remédios ao mesmo tempo é comum:</strong> numa UBS, quase 4 em cada 10 idosos com pressão alta estavam nessa situação. Isso aumenta a chance de usar remédios pouco indicados para a idade. Peça a revisão dos seus remédios na UBS. <span style="color:rgba(255,255,255,.45)">(Sangaleti et al., 2023)</span></div></div>
+        </div>
+        <div class="callout" style="background:rgba(72,149,239,.15);border-color:rgba(72,149,239,.45);color:#d6e6ff;">
+          <strong>Referência:</strong> Brasil, 2018; Sangaleti et al., 2023.
+        </div>
+        <div class="card-footer-dark" style="margin-top:16px;">
+          <button class="tts-btn tts-btn-dark" onclick="ttsCard('c-e3-1',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle share-toggle-dark" aria-expanded="false" data-bloco="Uso correto dos medicamentos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Uso correto dos medicamentos"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms-dark" href="#" data-share="sms" data-bloco="Uso correto dos medicamentos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email-dark" href="#" data-share="email" data-bloco="Uso correto dos medicamentos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy-dark" data-share="copy" data-bloco="Uso correto dos medicamentos"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card-dark" id="c-e3-2">
+        <div class="topic-icon-wrap" style="background:rgba(72,149,239,.2);;color:var(--e3);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div class="msg-principal" style="background:rgba(72,149,239,.15);color:var(--e3);border-radius:10px;">Vá à UBS regularmente. Não espere se sentir mal.</div>
+        <div class="topic-title on-dark">Rotina na Unidade Básica de Saúde (UBS)</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">Consultas regulares</strong> controlam pressão, diabetes e outras doenças antes que surjam complicações.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">Vacinas em dia:</strong> gripe (todo ano), covid-19 (a cada 6 meses), difteria e tétano (reforço a cada 10 anos) e pneumonia, conforme orientação da UBS. Leve sempre a carteirinha de vacinação. <span style="color:rgba(255,255,255,.45)">(Brasil, 2026)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark"><strong style="color:#fff">A UBS pode fazer visita em casa</strong> para quem tem dificuldade de sair — peça ao agente de saúde.</div></div>
+        </div>
+        <div class="callout" style="background:rgba(72,149,239,.15);border-color:rgba(72,149,239,.45);color:#d6e6ff;">
+          <strong>Referência:</strong> Brasil, 2026.
+        </div>
+        <div class="card-footer-dark" style="margin-top:16px;">
+          <button class="tts-btn tts-btn-dark" onclick="ttsCard('c-e3-2',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle share-toggle-dark" aria-expanded="false" data-bloco="Rotina na UBS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Rotina na UBS"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms-dark" href="#" data-share="sms" data-bloco="Rotina na UBS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email-dark" href="#" data-share="email" data-bloco="Rotina na UBS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy-dark" data-share="copy" data-bloco="Rotina na UBS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card-dark" id="c-e3-3">
+        <div class="topic-icon-wrap" style="background:rgba(72,149,239,.2);;color:var(--e3);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+        <div class="msg-principal" style="background:rgba(72,149,239,.15);color:var(--e3);border-radius:10px;">A equipe de saúde pode medir o quanto você consegue fazer sozinho.</div>
+        <div class="topic-title on-dark">Avaliação funcional na APS</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark">A equipe de saúde pode avaliar sua <strong style="color:#fff">capacidade de fazer as coisas do dia a dia</strong> usando instrumentos específicos.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e3)"></div><div class="item-text topic-body-dark">Identificar dificuldades cedo permite <strong style="color:#fff">agir antes que o problema piore.</strong> <span style="color:rgba(255,255,255,.45)">(Brown et al., 2024)</span></div></div>
+        </div>
+        <div class="callout" style="background:rgba(72,149,239,.15);border-color:rgba(72,149,239,.45);color:#d6e6ff;">
+          <strong>Referência:</strong> Brown et al., 2024.
+        </div>
+        <div class="card-footer-dark" style="margin-top:16px;">
+          <button class="tts-btn tts-btn-dark" onclick="ttsCard('c-e3-3',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle share-toggle-dark" aria-expanded="false" data-bloco="Avaliação funcional"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Avaliação funcional"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms-dark" href="#" data-share="sms" data-bloco="Avaliação funcional"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email-dark" href="#" data-share="email" data-bloco="Avaliação funcional"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy-dark" data-share="copy" data-bloco="Avaliação funcional"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:48px;padding:24px;background:rgba(72,149,239,.12);border-radius:14px;border:1px solid rgba(72,149,239,.45);">
+      <p class="t-body-strong on-dark">Envelhecer com saúde vs. envelhecer com doença</p>
+      <p class="t-body on-dark-muted" style="margin-top:8px;max-width:540px;">
+        Envelhecer traz mudanças normais no corpo. Mas doenças não são obrigatórias. Manter o autocuidado ativo reduz o risco de ficar muito dependente de outras pessoas.
+        <span style="color:rgba(255,255,255,.4)">(Brasil, 2006)</span>
+      </p>
+    </div>
+
+    <div class="vid-placeholder dark-surface" style="border-color:rgba(72,149,239,.2);">
+      <div class="vid-thumb" style="background:linear-gradient(135deg,#1E3A5F 0%,#2563A8 100%);">
+        <video class="vid-player" src="videos/eixo3.mp4" poster="videos/eixo3.jpg" controls preload="none" playsinline aria-label="Vídeo: Como organizar seus remédios e não perder nenhuma dose. Sem som, com o texto na tela."></video>
+      </div>
+      <div class="vid-info" style="background:rgba(255,255,255,.05);">
+        <div class="vid-info-left">
+          <span class="vid-tag" style="background:rgba(72,149,239,.2);color:var(--e3);">Eixo 3 · Vídeo</span>
+          <div class="vid-title on-dark">Como organizar seus remédios e não perder nenhuma dose</div>
+          <div class="vid-desc on-dark-muted">Dicas práticas para usar os remédios certos no horário certo, cuidados ao tomar muitos remédios ao mesmo tempo e como se preparar para as consultas na UBS — sem som, com todo o texto na tela. (Sangaleti et al., 2023)</div>
+          <div class="vid-meta" style="color:rgba(255,255,255,.4);">
+            <div class="vid-duration"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 min</div>
+            <div class="vid-dot-sep"></div><span style="font-size:12px;">Brasil, 2018 · Sangaleti et al., 2023</span>
+          </div>
+          <div class="vid-footer">
+            <button type="button" class="share-btn share-toggle share-toggle-dark" aria-expanded="false" data-bloco="Vídeo — Como organizar seus remédios"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Vídeo — Como organizar seus remédios" aria-label="Compartilhar no WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+            <a class="share-btn share-btn-sms-dark" href="#" data-share="sms" data-bloco="Vídeo — Como organizar seus remédios" aria-label="Compartilhar por SMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+            <a class="share-btn share-btn-email-dark" href="#" data-share="email" data-bloco="Vídeo — Como organizar seus remédios" aria-label="Compartilhar por e-mail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy-dark" data-share="copy" data-bloco="Vídeo — Como organizar seus remédios"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EIXO 4 — light ══════════ -->
+<section class="tile tile-light" id="e4">
+  <div class="tile-inner">
+    <div class="section-accent-bar" style="background:var(--e4)"></div>
+    <h2 class="t-display">Mente Ativa e Comunicação</h2>
+    <p class="t-body" style="color:var(--ink-80);margin-top:16px;max-width:540px;">
+      A saúde mental, a socialização e a capacidade de entender as informações de saúde são tão importantes quanto o cuidado físico. Autonomia começa pela informação.
+    </p>
+
+    <div class="topic-grid" style="margin-top:48px;">
+
+      <div class="topic-card" id="c-e4-1">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Conversar e participar de grupos protege a mente e o coração.</div>
+        <div class="topic-title">Saúde mental e socialização</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Participe de grupos na UBS</strong> ou atividades comunitárias — o convívio reduz depressão e isolamento social.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Leia, resolva palavras-cruzadas</strong> ou aprenda algo novo.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Família e grupos sociais</strong> melhoram a autoestima e protegem contra a depressão. <span style="color:var(--ink-48)">(Souza et al., 2022)</span></div></div>
+        </div>
+        <div class="callout" style="background:var(--e4-bg);border-color:var(--e4);color:var(--e4-text);">
+          <strong>Referência:</strong> Souza et al., 2022.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-1',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Saúde mental e socialização"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Saúde mental e socialização"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Saúde mental e socialização"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Saúde mental e socialização"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Saúde mental e socialização"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e4-5">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41"/><path d="M15.95 12.65A4 4 0 0 0 8.2 11"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Tristeza e solidão que não passam merecem cuidado. Fale com a equipe da UBS.</div>
+        <div class="topic-title">Tristeza, solidão e saúde mental</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Não ignore os sinais:</strong> tristeza, desânimo ou vontade de ficar isolado por muito tempo não são frescura. Conte para alguém da equipe da UBS.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Solidão é comum:</strong> cerca de 1 em cada 5 pessoas idosas vive solidão por muito tempo. Perder o marido ou a esposa pode contribuir. <span style="color:var(--ink-48)">(Hajek et al., 2025)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Apoio faz diferença:</strong> ter pessoas por perto, sentir-se menos só e manter o corpo ativo estão ligados a mais satisfação com a vida. <span style="color:var(--ink-48)">(Sulandari et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Grupos na UBS ajudam:</strong> atividades em grupo e oficinas de memória fortalecem a convivência e ajudam a reduzir sintomas de depressão. <span style="color:var(--ink-48)">(Souza et al., 2022)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Precisa de ajuda agora?</strong> Se tiver pensamentos de desistir da vida ou de se machucar, ligue 188, do CVV. A ligação é gratuita e o atendimento funciona 24 horas, todos os dias. <span style="color:var(--ink-48)">(CVV, 2025)</span></div></div>
+        </div>
+        <div class="callout" style="background:var(--e4-bg);border-color:var(--e4);color:var(--e4-text);">
+          <strong>Referência:</strong> Hajek et al., 2025; Sulandari et al., 2024; Souza et al., 2022; CVV, 2025.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-5',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Tristeza, solidão e saúde mental"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Tristeza, solidão e saúde mental"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Tristeza, solidão e saúde mental"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Tristeza, solidão e saúde mental"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Tristeza, solidão e saúde mental"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e4-2">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Ao sair da consulta, repita para o médico o que você entendeu.</div>
+        <div class="topic-title">Como entender melhor sua saúde</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Técnica "Entendi bem?":</strong> ao final da consulta, repita ao profissional o que você entendeu. Isso garante que a orientação foi clara.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Leve dúvidas anotadas</strong> para não esquecer nada durante o atendimento.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Traga alguém de confiança</strong> para ajudar a lembrar as orientações em casa.</div></div>
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-2',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Como entender melhor sua saúde"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Como entender melhor sua saúde"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Como entender melhor sua saúde"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Como entender melhor sua saúde"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Como entender melhor sua saúde"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e4-3">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Qualidade de vida é corpo, mente e convivência — não só ausência de doença.</div>
+        <div class="topic-title">Qualidade de vida no envelhecimento</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body">Qualidade de vida integra <strong>bem-estar físico, mental e social</strong> — não é só ausência de doenças.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Apoio de outras pessoas e corpo ativo</strong> andam junto com mais satisfação com a vida. <span style="color:var(--ink-48)">(Sulandari et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Fazer as coisas sozinho</strong> e <strong>tomar suas próprias decisões</strong> são objetivos distintos — preservar os dois é a meta do autocuidado. <span style="color:var(--ink-48)">(Brasil, 2006)</span></div></div>
+        </div>
+        <div class="callout" style="background:var(--e4-bg);border-color:var(--e4);color:var(--e4-text);">
+          <strong>Referência:</strong> Brasil, 2006; Sulandari et al., 2024.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-3',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Qualidade de vida no envelhecimento"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Qualidade de vida no envelhecimento"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Qualidade de vida no envelhecimento"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Qualidade de vida no envelhecimento"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Qualidade de vida no envelhecimento"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e4-6">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Afeto e intimidade fazem parte da vida em qualquer idade. Você pode conversar sobre isso na UBS.</div>
+        <div class="topic-title">Afeto e saúde sexual</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Desejo e carinho não têm idade.</strong> Achar que a pessoa idosa não tem mais desejo é preconceito. Respeito e consentimento valem em qualquer idade. <span style="color:var(--ink-48)">(Cornu; Vandewiele; Gastmans, 2025)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Afeto melhora a vida:</strong> entre idosos brasileiros, relações de afeto estiveram ligadas a melhor qualidade de vida. Cuidar da saúde sexual também favorece o bem-estar. <span style="color:var(--ink-48)">(Souza Júnior et al., 2021; Sunde et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>O corpo muda, e existe ajuda:</strong> o envelhecimento, doenças crônicas e alguns remédios podem afetar a vida sexual. Não pare nenhum remédio por conta própria: fale com o médico. <span style="color:var(--ink-48)">(Sunde et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Converse sem vergonha:</strong> os profissionais devem puxar esse assunto. Se não perguntarem, você pode começar a conversa. Anotar a dúvida antes da consulta ajuda. <span style="color:var(--ink-48)">(Sunde et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Proteja-se de infecções:</strong> as infecções sexualmente transmissíveis (ISTs) têm aumentado entre pessoas idosas. As formas de prevenção, como o preservativo, continuam valendo. Pergunte na UBS sobre prevenção e testes. <span style="color:var(--ink-48)">(Van Epps; Musoke; McNeil, 2023)</span></div></div>
+        </div>
+        <div class="callout" style="background:var(--e4-bg);border-color:var(--e4);color:var(--e4-text);">
+          <strong>Referência:</strong> Cornu; Vandewiele; Gastmans, 2025; Souza Júnior et al., 2021; Sunde et al., 2024; Van Epps; Musoke; McNeil, 2023.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-6',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Afeto e saúde sexual"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Afeto e saúde sexual"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Afeto e saúde sexual"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Afeto e saúde sexual"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Afeto e saúde sexual"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+      <div class="topic-card" id="c-e4-4">
+        <div class="topic-icon-wrap" style="background:var(--e4-bg);;color:var(--e4-text);" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></div>
+        <div class="msg-principal" style="background:var(--e4-bg);color:var(--e4-text);">Você tem saber de vida. Ele vale tanto quanto o saber do profissional.</div>
+        <div class="topic-title">Educação em saúde dialógica</div>
+        <div class="item-list" style="margin-top:14px;">
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Você não é só receptor de informação:</strong> seu conhecimento de vida é válido e faz parte da construção do seu cuidado.</div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Grupos na UBS</strong> são espaços de troca — onde profissionais e idosos aprendem juntos. <span style="color:var(--ink-48)">(Pedrosa et al., 2024)</span></div></div>
+          <div class="item-row"><div class="item-bullet" style="background:var(--e4)"></div><div class="item-text topic-body"><strong>Promoção da saúde</strong> vai além de evitar doenças — envolve atividade física, vínculos sociais e participação. <span style="color:var(--ink-48)">(Mattioni et al., 2022)</span></div></div>
+        </div>
+        <div class="callout" style="background:var(--e4-bg);border-color:var(--e4);color:var(--e4-text);">
+          <strong>Referência:</strong> Akerman et al., 2025; Moura; Leite, 2022; Pedrosa et al., 2024; Mattioni et al., 2022.
+        </div>
+        <div class="card-footer" style="margin-top:16px;">
+          <button class="tts-btn" onclick="ttsCard('c-e4-4',this)" aria-label="Ouvir este bloco"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Ouvir</button>
+          <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Educação em saúde dialógica"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Educação em saúde dialógica"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+          <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Educação em saúde dialógica"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+          <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Educação em saúde dialógica"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Educação em saúde dialógica"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--hairline);">
+      <p class="t-caption-strong" style="color:var(--ink-48);margin-bottom:8px;">Modelo dialógico de educação em saúde</p>
+      <p class="t-body" style="max-width:560px;">
+        A educação em saúde mais eficaz não é aquela onde o profissional apenas transmite informação — é a que cria <strong>diálogo horizontal</strong>, valoriza o saber do idoso e constrói o cuidado em conjunto.
+        <span style="color:var(--ink-48)">(Akerman et al., 2025; Moura; Leite, 2022)</span>
+      </p>
+    </div>
+
+    <div class="vid-placeholder" style="border-color:rgba(155,93,229,.25);">
+      <div class="vid-thumb" style="background:linear-gradient(135deg,#3B0764 0%,#7C3AED 100%);">
+        <video class="vid-player" src="videos/eixo4.mp4" poster="videos/eixo4.jpg" controls preload="none" playsinline aria-label="Vídeo: Como se comunicar melhor com a sua equipe de saúde. Sem som, com o texto na tela."></video>
+      </div>
+      <div class="vid-info">
+        <div class="vid-info-left">
+          <span class="vid-tag" style="background:var(--e4-bg);color:var(--e4-text);">Eixo 4 · Vídeo</span>
+          <div class="vid-title">Como se comunicar melhor com sua equipe de saúde</div>
+          <div class="vid-desc" style="color:var(--ink-80);">A técnica "Entendi bem?", como preparar dúvidas antes da consulta e como participar ativamente do seu cuidado — sem som, com todo o texto na tela, em linguagem simples. (Marshall et al., 2025; O'Brien et al., 2026)</div>
+          <div class="vid-meta" style="color:var(--ink-48);">
+            <div class="vid-duration"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1 min</div>
+            <div class="vid-dot-sep"></div><span style="font-size:12px;">Marshall et al., 2025 · O'Brien et al., 2026</span>
+          </div>
+          <div class="vid-footer">
+            <button type="button" class="share-btn share-toggle" aria-expanded="false" data-bloco="Vídeo — Como se comunicar melhor na consulta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Compartilhar</button><div class="share-more" hidden><a class="share-btn share-btn-wa" href="#" data-share="wa" data-bloco="Vídeo — Como se comunicar melhor na consulta" aria-label="Compartilhar no WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.1 1.517 5.827L.057 23.885a.5.5 0 00.603.634l6.197-1.44A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.714 9.714 0 01-4.948-1.354l-.355-.211-3.678.853.873-3.567-.232-.367A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> WhatsApp</a>
+            <a class="share-btn share-btn-sms" href="#" data-share="sms" data-bloco="Vídeo — Como se comunicar melhor na consulta" aria-label="Compartilhar por SMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> SMS</a>
+            <a class="share-btn share-btn-email" href="#" data-share="email" data-bloco="Vídeo — Como se comunicar melhor na consulta" aria-label="Compartilhar por e-mail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> E-mail</a>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy" data-bloco="Vídeo — Como se comunicar melhor na consulta"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REFERÊNCIAS ══════════ -->
+<section class="tile tile-dark" id="refs">
+  <div class="tile-inner">
+    <h2 class="t-display on-dark">Referências</h2>
+    <p class="t-body on-dark-muted" style="margin-top:12px;max-width:520px;">Artigos de 2021 a 2026 selecionados nas bases SciELO, PubMed e LILACS, além de documentos oficiais. Norma ABNT.</p>
+    <div style="margin-top:48px;">
+      <div class="ref-item">AKERMAN, M. et al. Aproximações entre promoção da saúde, educação popular e literacia em saúde. <em>Ciência &amp; Saúde Coletiva,</em> v. 30, e05812024, 2025.</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. <em>Envelhecimento e saúde da pessoa idosa.</em> Brasília: MS, 2006. (Cadernos de Atenção Básica, n. 19).</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. <em>Caderneta de saúde da pessoa idosa.</em> 5. ed. Brasília: MS, 2018.</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. <em>Protocolos de uso do Guia Alimentar para a População Brasileira na Orientação Alimentar da Pessoa Idosa.</em> Brasília: MS, 2021a.</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. <em>Guia de Cuidados para a Pessoa Idosa.</em> Brasília: MS, 2023a.</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. <em>Casa segura para o idoso.</em> BVS, 2023b.</div>
+      <div class="ref-item">BRASIL. Ministério da Saúde. <em>Calendário Nacional de Vacinação 2026: vacinas do idoso (a partir de 60 anos).</em> Brasília: MS, 2026.</div>
+      <div class="ref-item">BROWN, R. T. et al. Improving measurement of functional status among older adults in primary care. <em>PLOS ONE,</em> v. 19, n. 5, e0303402, 2024.</div>
+      <div class="ref-item">CENTRO DE VALORIZAÇÃO DA VIDA (CVV). <em>Relatório CVV: 4º trimestre de 2025.</em> Disponível em: https://cvv.org.br/wp-content/uploads/2026/02/RelatorioCVV_4Tri_2025.pdf. Acesso em: 15 out. 2026.</div>
+      <div class="ref-item">CORNU, I.; VANDEWIELE, W.; GASTMANS, C. The ethics of intimacy and sexuality of older adults living in nursing homes: a systematic review of argument-based literature. <em>Nursing Ethics,</em> v. 32, n. 4, p. 1013–1034, 2025.</div>
+      <div class="ref-item">FLORIANO, D. R.; TAVARES, D. M. S. Práticas de autocuidado em saúde entre pessoas idosas com morbidade da comunidade. <em>Rev. Bras. Enferm.,</em> v. 75, supl. 4, e20210545, 2022.</div>
+      <div class="ref-item">HAJEK, A. et al. Chronic loneliness and chronic social isolation among older adults: a systematic review, meta-analysis and meta-regression. <em>Aging &amp; Mental Health,</em> v. 29, n. 2, p. 185–200, 2025.</div>
+      <div class="ref-item">JESUS, J. G. L. et al. Orientação alimentar da pessoa idosa na Atenção Primária à Saúde: desenvolvimento e validação de um protocolo. <em>Rev. Bras. Geriatr. Gerontol.,</em> v. 24, n. 5, e210157, 2021.</div>
+      <div class="ref-item">MARROCCO, W. et al. A multicomponent primary-care intervention for preventing falls in older adults living in the community: the PREMIO study. <em>J. Clin. Med.,</em> v. 12, n. 22, art. 7134, 2023.</div>
+      <div class="ref-item">MARSHALL, N. et al. Health literacy interventions and outcomes for older adults. <em>BMC Health Serv. Res.,</em> v. 25, art. 319, 2025.</div>
+      <div class="ref-item">MATTIONI, F. C. et al. A atenção primária em saúde como cenário de práticas de promoção da saúde. <em>Rev. Contexto &amp; Saúde,</em> v. 22, n. 45, e12886, 2022.</div>
+      <div class="ref-item">MOURA, F. N. S.; LEITE, R. C. M. Conceito e percurso histórico da educação em saúde no Brasil. <em>Ensino, Saúde e Ambiente,</em> v. 15, n. 3, p. 560–578, 2022.</div>
+      <div class="ref-item">O'BRIEN, L. et al. Health literacy-focused communication training for primary healthcare providers. <em>Health Expectations,</em> v. 29, n. 1, e70590, 2026.</div>
+      <div class="ref-item">ORGANIZAÇÃO MUNDIAL DA SAÚDE. <em>Diretrizes da OMS para Atividade Física e Comportamento Sedentário.</em> Genebra: OMS, 2021.</div>
+      <div class="ref-item">PEDROSA, J. I. S. et al. Promoção da Saúde: um posicionamento na perspectiva da educação popular no contexto brasileiro. <em>Physis: Rev. Saúde Coletiva,</em> v. 34, e34063, 2024.</div>
+      <div class="ref-item">SANGALETI, C. T. et al. Polypharmacy, potentially inappropriate medications and associated factors among older adults with hypertension in primary care. <em>Rev. Bras. Enferm.,</em> v. 76, supl. 2, e20220785, 2023.</div>
+      <div class="ref-item">SOUZA, A. P. et al. Ações de promoção e proteção à saúde mental do idoso na atenção primária à saúde: uma revisão integrativa. <em>Ciênc. Saúde Coletiva,</em> v. 27, n. 5, p. 1741–1752, 2022.</div>
+      <div class="ref-item">SOUZA JÚNIOR, E. V. et al. Association between sexuality and quality of life in older adults. <em>Rev. Esc. Enferm. USP,</em> v. 55, e20210066, 2021.</div>
+      <div class="ref-item">SULANDARI, S. et al. A systematic review and meta-analysis of the association between physical capability, social support, loneliness, depression, anxiety, and life satisfaction in older adults. <em>The Gerontologist,</em> v. 64, n. 11, 2024.</div>
+      <div class="ref-item">SUNDE, A. et al. Sexual health in older adults. <em>Tidsskrift for Den norske legeforening,</em> v. 144, n. 7, 2024. Artigo em norueguês, com resumo em inglês.</div>
+      <div class="ref-item">VAN EPPS, P.; MUSOKE, L.; MCNEIL, C. J. Sexually transmitted infections in older adults: increasing tide and how to stem it. <em>Infectious Disease Clinics of North America,</em> v. 37, n. 1, p. 47–63, 2023.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <div>
+      <p><strong>Guia Digital de Autocuidados para Idosos — v1.11</strong></p>
+      <p style="margin-top:4px;">Especialização em Saúde Pública com ênfase na ESF · UEA / ESAP 2026</p>
+      <p style="margin-top:2px;">Orientador: Darlisom Sousa Ferreira</p>
+    </div>
+    <div style="text-align:right;">
+      <p>André Luiz Ferreira de Magalhães</p>
+      <p>Esmênia Almeida da Silva</p>
+      <p>Jeniffer Bianca Cavalcanti Salles</p>
+      <p>Tarcivan do Rosário de Souza Tavares</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── UTIL ── */
+function calmMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function store(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+function readStore(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+/* ── AVISO CURTO NA TELA (substitui a caixa de alerta, que o visualizador bloqueia) ── */
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function toast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+}
+
+/* ── NAV ── */
+const SECTION_IDS = ['capa','e1','e2','e3','e4','refs'];
+const navEl = document.getElementById('g-nav');
+const navBtns = Array.from(navEl.querySelectorAll('.g-nav-btn'));
+let activeId = '';
+let navLockUntil = 0;
+
+function setActive(id) {
+  if (id === activeId) return;
+  activeId = id;
+  navBtns.forEach((b, i) => {
+    const on = SECTION_IDS[i] === id;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  // mantém o botão ativo visível na barra (celular)
+  const btn = navBtns[SECTION_IDS.indexOf(id)];
+  if (btn && navEl.scrollWidth > navEl.clientWidth + 1) {
+    const left = Math.max(0, btn.offsetLeft - (navEl.clientWidth - btn.offsetWidth) / 2);
+    try { navEl.scrollTo({ left: left, behavior: calmMotion() ? 'auto' : 'smooth' }); }
+    catch (e) { navEl.scrollLeft = left; }
+  }
+}
+function currentSectionIndex() {
+  const line = navEl.getBoundingClientRect().bottom + 36;
+  let idx = 0;
+  SECTION_IDS.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= line) idx = i;
+  });
+  const doc = document.documentElement;
+  if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) idx = SECTION_IDS.length - 1;
+  return idx;
+}
+function syncActive() {
+  if (Date.now() < navLockUntil) return;
+  setActive(SECTION_IDS[currentSectionIndex()]);
+}
+function nav(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  setActive(id);
+  navLockUntil = Date.now() + 1500; // não pisca pelos botões intermediários durante a rolagem
+  el.scrollIntoView({ behavior: calmMotion() ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(syncActive, 1550);
+}
+let scrollTick = false;
+window.addEventListener('scroll', () => {
+  if (scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => { scrollTick = false; syncActive(); });
+}, { passive: true });
+window.addEventListener('scrollend', () => { navLockUntil = 0; syncActive(); });
+window.addEventListener('resize', syncActive);
+syncActive();
+
+/* cartões da capa levam à seção correspondente */
+document.querySelectorAll('[data-nav]').forEach(el => {
+  el.addEventListener('click', () => nav(el.getAttribute('data-nav')));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav(el.getAttribute('data-nav')); }
+  });
+});
+
+/* ── SWIPE ENTRE SEÇÕES ── */
+function goSection(delta) {
+  const i = currentSectionIndex();
+  const target = Math.max(0, Math.min(SECTION_IDS.length - 1, i + delta));
+  if (target !== i) nav(SECTION_IDS[target]);
+}
+let swX = 0, swY = 0, swT = 0, swOn = false;
+document.addEventListener('touchstart', e => {
+  swOn = false;
+  if (e.touches.length !== 1) return;
+  const t = e.touches[0];
+  if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return; // gesto de voltar do navegador
+  if (e.target.closest('.g-nav, .a11y-bar, input, textarea, select')) return;
+  let n = e.target;
+  while (n && n !== document.body && n !== document.documentElement) {
+    if (n.scrollWidth > n.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowX)) return;
+    n = n.parentElement;
+  }
+  swX = t.clientX; swY = t.clientY; swT = Date.now(); swOn = true;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!swOn) return;
+  swOn = false;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - swX, dy = t.clientY - swY;
+  if (Date.now() - swT > 700) return;
+  if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2) return;
+  if (window.getSelection && String(window.getSelection())) return;
+  goSection(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* ── TAMANHO DA LETRA (padrão maior desde a v1.7) ── */
+let fontLevel = 0; // -1 = menor, 0 = padrão (maior), +1 = maior ainda
+const scales = [1, 1.18, 1.35];
+const fontNames = ['normal', 'grande', 'muito grande'];
+const FONT_KEY = 'guia-idosos-fonte';
+const btnInc = document.getElementById('btn-increase');
+const btnDec = document.getElementById('btn-decrease');
+function applyFont() {
+  document.documentElement.style.setProperty('--font-scale', scales[fontLevel + 1]);
+  btnInc.disabled = fontLevel >= 1;
+  btnDec.disabled = fontLevel <= -1;
+}
+(function () {
+  const saved = parseInt(readStore(FONT_KEY), 10);
+  if (saved === -1 || saved === 0 || saved === 1) fontLevel = saved;
+})();
+applyFont();
+function changeFont(dir) {
+  fontLevel = Math.max(-1, Math.min(1, fontLevel + dir));
+  applyFont();
+  store(FONT_KEY, String(fontLevel));
+  toast('Tamanho da letra: ' + fontNames[fontLevel + 1]);
+  syncActive();
+}
+
+/* ── ALTO CONTRASTE ── */
+const HC_KEY = 'guia-idosos-contraste';
+const btnHC = document.getElementById('btn-hc');
+let hcOn = readStore(HC_KEY) === '1';
+function applyHC() {
+  document.body.classList.toggle('hc', hcOn);
+  btnHC.classList.toggle('hc-on', hcOn);
+  btnHC.setAttribute('aria-pressed', hcOn ? 'true' : 'false');
+  btnHC.setAttribute('aria-label', hcOn ? 'Desativar alto contraste' : 'Ativar alto contraste');
+}
+applyHC();
+function toggleHC() {
+  hcOn = !hcOn;
+  applyHC();
+  store(HC_KEY, hcOn ? '1' : '0');
+  toast(hcOn ? 'Alto contraste ligado' : 'Alto contraste desligado');
+}
+
+/* ── VÍDEO (ainda em produção) ── */
+function vidClick(btn) {
+  const thumb = btn.closest('.vid-thumb');
+  const badge = thumb.querySelector('.vid-coming-soon');
+  btn.style.transform = 'scale(1.15)';
+  btn.style.background = 'rgba(255,255,255,.45)';
+  if (badge) { badge.textContent = 'Vídeo em produção'; badge.style.background = 'rgba(0,102,204,.75)'; }
+  toast('Este vídeo ainda está em produção.');
+  setTimeout(() => {
+    btn.style.transform = '';
+    btn.style.background = '';
+    if (badge) setTimeout(() => { badge.textContent = 'Em breve'; badge.style.background = ''; }, 1800);
+  }, 320);
+}
+
+/* ── CHECKLIST DA CASA SEGURA ── */
+const CHECK_KEY = 'guia-idosos-checklist';
+const checkRows = Array.from(document.querySelectorAll('#checklist .check-row'));
+const checkCount = document.getElementById('check-count');
+const checkClear = document.getElementById('check-clear');
+function isChecked(row) { return row.getAttribute('aria-checked') === 'true'; }
+function setCheck(row, on) {
+  const box = row.querySelector('.check-box');
+  const svg = box.querySelector('svg');
+  row.setAttribute('aria-checked', on ? 'true' : 'false');
+  box.classList.toggle('checked', on);
+  box.style.background = on ? 'var(--e2)' : '';
+  if (svg) svg.style.display = on ? 'block' : 'none';
+  row.querySelector('.check-label').classList.toggle('checked-label', on);
+}
+function refreshChecks(save) {
+  const done = checkRows.filter(isChecked).length;
+  if (checkCount) {
+    checkCount.textContent = done === checkRows.length
+      ? 'Todos os ' + checkRows.length + ' itens verificados'
+      : done + ' de ' + checkRows.length + ' itens verificados';
+  }
+  if (checkClear) checkClear.hidden = done === 0;
+  if (save) store(CHECK_KEY, JSON.stringify(checkRows.map(r => (isChecked(r) ? 1 : 0))));
+}
+(function () {
+  try {
+    const saved = JSON.parse(readStore(CHECK_KEY) || '[]');
+    if (Array.isArray(saved)) checkRows.forEach((r, i) => setCheck(r, saved[i] === 1));
+  } catch (e) {}
+  refreshChecks(false);
+})();
+checkRows.forEach(row => {
+  const flip = () => { setCheck(row, !isChecked(row)); refreshChecks(true); };
+  row.addEventListener('click', flip);
+  row.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+  });
+});
+if (checkClear) {
+  checkClear.addEventListener('click', () => {
+    checkRows.forEach(r => setCheck(r, false));
+    refreshChecks(true);
+  });
+}
+
+/* ── OUVIR (leitura em voz alta) ── */
+const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let ttsBtn = null;     // botão do card em leitura
+let ttsQueue = [];     // frases que faltam
+let ttsRun = 0;        // muda a cada parada; descarta eventos atrasados
+let ttsVoice = null;
+let ttsKeep = null;    // referência viva (evita corte por coleta de lixo no Chrome)
+
+function pickVoice() {
+  if (!synth) return;
+  const vs = synth.getVoices() || [];
+  ttsVoice = vs.find(v => /^pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null;
+}
+pickVoice();
+if (synth) { try { synth.onvoiceschanged = pickVoice; } catch (e) {} }
+
+function ttsLabel(btn, text) {
+  const node = btn.lastChild;
+  if (node && node.nodeType === 3) node.textContent = ' ' + text + ' ';
+}
+function ttsReset() {
+  ttsRun++;
+  ttsQueue = [];
+  if (ttsBtn) {
+    ttsBtn.classList.remove('speaking');
+    ttsBtn.setAttribute('aria-pressed', 'false');
+    ttsLabel(ttsBtn, 'Ouvir');
+  }
+  ttsBtn = null;
+}
+function ttsStop() {
+  const busy = synth && (synth.speaking || synth.pending);
+  ttsReset();
+  if (busy) synth.cancel();
+  return busy;
+}
+function cardSpeech(card) {
+  const parts = [];
+  const add = el => {
+    if (!el) return;
+    let t = (el.innerText || el.textContent || '')
+      .replace(/\s*\([A-ZÀ-Ý][^()]*\b(?:19|20)\d{2}[a-z]?\)/g, '') // tira citações (AUTOR, ano)
+      .replace(/\s+/g, ' ').trim();
+    if (!t) return;
+    if (!/[.!?:]$/.test(t)) t += '.';
+    // frases curtas: o Chrome corta leituras longas em um único bloco
+    if (t.length > 200) (t.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [t]).forEach(s => { s = s.trim(); if (s) parts.push(s); });
+    else parts.push(t);
+  };
+  add(card.querySelector('.msg-principal'));
+  add(card.querySelector('.topic-title'));
+  card.querySelectorAll('.item-text').forEach(add);
+  return parts;
+}
+function ttsNext(run) {
+  if (run !== ttsRun) return;
+  const text = ttsQueue.shift();
+  if (text === undefined) { ttsReset(); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'pt-BR';
+  if (ttsVoice) u.voice = ttsVoice;
+  u.rate = 0.88;
+  u.pitch = 1;
+  u.onend = () => ttsNext(run);
+  u.onerror = e => {
+    if (run !== ttsRun) return;
+    const kind = e && e.error;
+    if (kind === 'interrupted' || kind === 'canceled') return;
+    ttsReset();
+    toast('Não foi possível ler em voz alta neste aparelho.');
+  };
+  ttsKeep = u;
+  synth.speak(u);
+}
+function ttsCard(cardId, btn) {
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    toast('Este aparelho não tem leitura em voz alta.');
+    return;
+  }
+  const same = ttsBtn === btn;
+  const wasBusy = ttsStop();
+  if (same) return; // segundo toque no mesmo botão: só para
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  if (!ttsVoice) pickVoice();
+  ttsQueue = cardSpeech(card);
+  if (!ttsQueue.length) return;
+  ttsBtn = btn;
+  btn.classList.add('speaking');
+  btn.setAttribute('aria-pressed', 'true');
+  ttsLabel(btn, 'Parar');
+  const run = ttsRun;
+  if (wasBusy) setTimeout(() => ttsNext(run), 80); // dá tempo ao cancelamento anterior
+  else ttsNext(run);
+}
+document.querySelectorAll('.tts-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+document.addEventListener('visibilitychange', () => { if (document.hidden) ttsStop(); });
+window.addEventListener('pagehide', () => { ttsStop(); });
+
+/* ── COMPARTILHAR ── */
+// Endereço público do guia. Dentro do Claude, o endereço da janela é interno
+// e não abre para outra pessoa: nesse caso o link enviado é o do artefato.
+const ARTIFACT_URL = 'https://guia-autocuidados-idosos.github.io/';
+const GUIDE_TITLE = 'Guia Digital de Autocuidados para Idosos';
+const IN_FRAME = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+const GUIDE_LINK = (function () {
+  try {
+    const l = window.location;
+    if (/^https?:$/.test(l.protocol) && !/claude|anthropic/i.test(l.hostname)) {
+      return l.origin + l.pathname + l.search;
+    }
+  } catch (e) {}
+  return ARTIFACT_URL;
+})();
+
+function buildMsg(bloco) {
+  return GUIDE_TITLE + ' — ' + bloco + '\n\n' +
+    'Orientações práticas de saúde para idosos, baseadas em evidências científicas. ' +
+    'Elaborado pela Especialização em Saúde Pública UEA/ESAP 2026.\n\n' +
+    GUIDE_LINK;
+}
+function copyText(text) {
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, () => legacy());
+  }
+  return Promise.resolve(legacy());
+}
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+// Links reais (href): o visualizador bloqueia janelas abertas por script, mas abre <a href>.
+document.querySelectorAll('[data-share]').forEach(el => {
+  const kind = el.getAttribute('data-share');
+  const bloco = el.getAttribute('data-bloco') || '';
+  const msg = buildMsg(bloco);
+  if (kind === 'wa') {
+    el.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
+    el.setAttribute('aria-label', 'Compartilhar no WhatsApp: ' + bloco);
+  } else if (kind === 'sms') {
+    el.href = 'sms:' + (IS_IOS ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+    if (IN_FRAME) el.target = '_blank';
+    el.setAttribute('aria-label', 'Compartilhar por SMS: ' + bloco);
+  } else if (kind === 'email') {
+    el.href = 'mailto:?subject=' + encodeURIComponent(GUIDE_TITLE + ' — ' + bloco) +
+      '&body=' + encodeURIComponent('Olá,\n\nGostaria de compartilhar este guia:\n\n' + msg + '\n\nCuide-se bem!');
+    if (IN_FRAME) el.target = '_blank';
+    el.setAttribute('aria-label', 'Compartilhar por e-mail: ' + bloco);
+  } else if (kind === 'copy') {
+    el.setAttribute('aria-label', 'Copiar mensagem com o link do guia: ' + bloco);
+    el.addEventListener('click', () => {
+      copyText(msg).then(ok => {
+        toast(ok ? 'Mensagem copiada. Cole no aplicativo que preferir.' : 'Não foi possível copiar neste aparelho.');
+      });
+    });
+  }
+});
+/* ── AJUSTES DE LEITURA (botão Aa) ── */
+(function () {
+  const aa = document.getElementById('btn-aa'), panel = document.getElementById('a11y-panel');
+  if (!aa || !panel) return;
+  function setOpen(open) { panel.hidden = !open; aa.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  aa.addEventListener('click', e => { e.stopPropagation(); setOpen(panel.hidden); });
+  document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && e.target !== aa) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); aa.focus(); } });
+})();
+
+/* ── COMPARTILHAR: um botão; o celular abre as próprias opções ── */
+document.querySelectorAll('.share-toggle').forEach(btn => {
+  const more = btn.nextElementSibling;
+  const bloco = btn.getAttribute('data-bloco') || '';
+  btn.setAttribute('aria-label', 'Compartilhar: ' + bloco);
+  btn.addEventListener('click', () => {
+    if (navigator.share && !IN_FRAME) {
+      navigator.share({ title: GUIDE_TITLE + ' — ' + bloco, text: buildMsg(bloco) }).catch(() => {});
+      return;
+    }
+    const open = more.hidden;
+    more.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+</script>
+</body>
+</html>
