@@ -1538,6 +1538,7 @@ let ttsBtn = null;     // botão do card em leitura
 let ttsQueue = [];     // frases que faltam
 let ttsRun = 0;        // muda a cada parada; descarta eventos atrasados
 let ttsVoice = null;
+const TTS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let ttsKeep = null;    // referência viva (evita corte por coleta de lixo no Chrome)
 
 function pickVoice() {
@@ -1592,11 +1593,22 @@ function ttsNext(run) {
   if (text === undefined) { ttsReset(); return; }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'pt-BR';
-  if (ttsVoice) u.voice = ttsVoice;
-  u.rate = 0.88;
+  // iPhone: escolher a voz à mão pode deixar a leitura muda; o idioma basta
+  if (ttsVoice && !TTS_IOS) u.voice = ttsVoice;
+  u.rate = TTS_IOS ? 0.95 : 0.88;
   u.pitch = 1;
-  u.onend = () => ttsNext(run);
+  let started = false;
+  const dog = setTimeout(() => {
+    // 2,5 s sem iniciar: sem voz, sem volume ou modo silencioso
+    if (started || run !== ttsRun) return;
+    ttsReset();
+    try { synth.cancel(); } catch (e) {}
+    toast('Sem som. Aumente o volume e desligue o modo silencioso.');
+  }, 2500);
+  u.onstart = () => { started = true; clearTimeout(dog); };
+  u.onend = () => { clearTimeout(dog); ttsNext(run); };
   u.onerror = e => {
+    clearTimeout(dog);
     if (run !== ttsRun) return;
     const kind = e && e.error;
     if (kind === 'interrupted' || kind === 'canceled') return;
@@ -1604,6 +1616,7 @@ function ttsNext(run) {
     toast('Não foi possível ler em voz alta neste aparelho.');
   };
   ttsKeep = u;
+  try { if (synth.paused) synth.resume(); } catch (e) {}
   synth.speak(u);
 }
 function ttsCard(cardId, btn) {
@@ -1624,7 +1637,7 @@ function ttsCard(cardId, btn) {
   btn.setAttribute('aria-pressed', 'true');
   ttsLabel(btn, 'Parar');
   const run = ttsRun;
-  if (wasBusy) setTimeout(() => ttsNext(run), 80); // dá tempo ao cancelamento anterior
+  if (wasBusy && !TTS_IOS) setTimeout(() => ttsNext(run), 80); // dá tempo ao cancelamento anterior
   else ttsNext(run);
 }
 document.querySelectorAll('.tts-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
